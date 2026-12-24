@@ -83,6 +83,6 @@ Rows `TXN_031`–`TXN_046` use `ACC_ORD_*` accounts, including a `FAILED` record
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install pandas pytest
-python -m pytest tests/test_ingestion.py -q
+python -m pip install -r requirements.txt
+python -m pytest -q
 ```

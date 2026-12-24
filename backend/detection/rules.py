@@ -6,11 +6,12 @@ import pandas as pd
 RAPID_WINDOW_MINUTES = 30
 RAPID_TRANSFER_RATIO = 0.80
 
-FREQUENCY_WINDOW_MINUTES = 10
+FREQUENCY_WINDOW_MINUTES = 60
 FREQUENCY_LIMIT = 5
 
-STRUCTURING_THRESHOLD = 10000
+STRUCTURING_THRESHOLD = 50000
 STRUCTURING_MIN_COUNT = 3
+STRUCTURING_WINDOW_HOURS = 12
 
 DORMANT_DAYS = 30
 DORMANT_ACTIVITY_MINUTES = 60
@@ -152,7 +153,9 @@ def detect_structuring(transactions):
         group = group.sort_values("timestamp").reset_index(drop=True)
 
         for i, row in group.iterrows():
-            end_time = row["timestamp"] + pd.Timedelta(hours=1)
+            end_time = row["timestamp"] + pd.Timedelta(
+                hours=STRUCTURING_WINDOW_HOURS
+            )
 
             window = group[
                 (group["timestamp"] >= row["timestamp"]) &
@@ -169,7 +172,7 @@ def detect_structuring(transactions):
                     {
                         "transaction_count": len(window),
                         "configured_threshold": STRUCTURING_THRESHOLD,
-                        "window_hours": 1
+                        "window_hours": STRUCTURING_WINDOW_HOURS
                     },
                     "HIGH"
                 ))

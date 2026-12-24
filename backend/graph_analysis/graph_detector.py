@@ -7,7 +7,7 @@ import warnings
 import networkx as nx
 import pandas as pd
 
-from Backend.graph_analysis.graph_builder import build_transaction_graph
+from backend.graph_analysis.graph_builder import build_transaction_graph
 
 
 def run_graph_checks(

@@ -1,8 +1,8 @@
 import pandas as pd
 import pytest
 
-from Backend.graph_analysis.graph_builder import REQUIRED_COLUMNS, build_transaction_graph
-from Backend.graph_analysis.graph_detector import run_graph_checks
+from backend.graph_analysis.graph_builder import REQUIRED_COLUMNS, build_transaction_graph
+from backend.graph_analysis.graph_detector import run_graph_checks
 
 
 def make_df(rows, status="SUCCESS"):
