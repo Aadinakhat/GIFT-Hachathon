@@ -11,6 +11,8 @@ from backend.ingestion.csv_reader import load_and_validate_csv
 clean_df, validation_report = load_and_validate_csv("data/sample_transactions.csv")
 ```
 
+Person 2 (`run_rule_checks`) and Person 3 (`run_graph_checks`) receive `clean_df` (a `pandas.DataFrame`) with the exact 8 columns and dtypes below.
+
 ### Output: `clean_df` (`pandas.DataFrame`)
 
 Exactly 8 columns in this fixed order, index reset (`0..N-1`):
@@ -81,6 +83,6 @@ Rows `TXN_031`–`TXN_046` use `ACC_ORD_*` accounts, including a `FAILED` record
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install pandas pytest
 python -m pytest tests/test_ingestion.py -q
 ```
